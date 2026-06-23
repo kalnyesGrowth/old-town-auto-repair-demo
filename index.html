@@ -8,6 +8,7 @@
   <meta property="og:title" content="Old Town Auto Repair (Hybrid) | Fredericksburg, VA">
   <meta property="og:description" content="Fredericksburg's trusted hybrid and auto repair specialists. Family-owned since 2018. 5-star rated. Call (540) 940-6482.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kalnyesgrowth.github.io/old-town-auto-repair-demo/poster.jpg">
   <link rel="canonical" href="https://kalnyesgrowth.github.io/old-town-auto-repair-demo/">
 
   <link href="https://api.fontshare.com/v2/css?f[]=alpino@400,500,600,700&f[]=author@400,500,700&display=swap" rel="stylesheet">
@@ -264,19 +265,6 @@
     }
     .about-text h2 { margin-bottom: var(--space-sm); }
     .about-text p { margin-bottom: var(--space-sm); }
-    .about-stat-row {
-      display: flex;
-      gap: var(--space-lg);
-      margin-top: var(--space-md);
-    }
-    .about-stat { text-align: center; }
-    .about-stat .stat-num {
-      font-family: var(--font-heading);
-      font-size: var(--text-3xl);
-      font-weight: 700;
-      color: var(--color-primary);
-    }
-    .about-stat .stat-label { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; }
     .about-image {
       border-radius: 12px;
       overflow: hidden;
@@ -687,7 +675,6 @@
       .trust-divider { display: none; }
       .mobile-sticky { display: flex; }
       .warranty-features { flex-direction: column; align-items: center; }
-      .about-stat-row { justify-content: center; }
       .hero-content { padding: var(--space-2xl) var(--space-sm); }
     }
     @media (max-width: 480px) {
@@ -732,8 +719,24 @@
     "priceRange": "$$"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Do you work on hybrid vehicles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, hybrid vehicles are our specialty. We service all hybrid makes and models including Toyota Prius, Camry Hybrid, Honda Insight, Ford Fusion Hybrid, and more."}},
+      {"@type": "Question", "name": "How much does a hybrid battery replacement cost?", "acceptedAnswer": {"@type": "Answer", "text": "Hybrid battery replacement costs vary by vehicle make, model, and year. We offer competitive pricing on both new and refurbished batteries. Call (540) 940-6482 for a free quote."}},
+      {"@type": "Question", "name": "Do you offer Virginia state inspections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we are a licensed Virginia state inspection station. We perform safety and emissions inspections with same-day service available."}},
+      {"@type": "Question", "name": "Do I need an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "We accept both walk-ins and appointments. For major repairs or hybrid battery work, we recommend calling ahead."}},
+      {"@type": "Question", "name": "What makes you different from other shops?", "acceptedAnswer": {"@type": "Answer", "text": "We specialize in hybrid vehicles, which most general shops cannot handle. We are family-owned, so you deal directly with the mechanic. Our pricing is transparent and our work is guaranteed."}},
+      {"@type": "Question", "name": "How long do repairs usually take?", "acceptedAnswer": {"@type": "Answer", "text": "Simple services like oil changes and inspections are typically done within an hour. Hybrid battery replacements usually take a full day. Major engine or transmission work may take 2-3 days."}},
+      {"@type": "Question", "name": "Do you service non-hybrid vehicles too?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. While hybrids are our specialty, we service all makes and models including cars, trucks, SUVs, imports, and domestics."}}
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#services" class="skip-nav" style="position:absolute;top:-40px;left:0;background:var(--color-accent);color:var(--color-dark);padding:8px 16px;z-index:200;font-weight:700;transition:top 0.2s;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Skip to content</a>
 
   <!-- NAV -->
   <nav id="navbar">
@@ -751,7 +754,7 @@
         </a>
         <a href="tel:5409406482" class="nav-cta">Schedule Service</a>
       </div>
-      <button class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <button class="nav-mobile-toggle" onclick="var n=document.getElementById('navLinks');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -894,20 +897,6 @@
           <h2>Family-Owned. Community-Built.</h2>
           <p>Since 2018, Old Town Auto Repair has been serving downtown Fredericksburg with honest, dependable auto service. What started as a passion for fixing cars grew into the community's go-to shop for hybrid and general vehicle repair.</p>
           <p>We specialize in hybrid vehicles, including Toyota Prius battery replacement and reconditioning, but we service all makes and models. Our philosophy is simple: provide the best service we can and always go above and beyond.</p>
-          <div class="about-stat-row">
-            <div class="about-stat">
-              <div class="stat-num">8+</div>
-              <div class="stat-label">Years Serving FXBG</div>
-            </div>
-            <div class="about-stat">
-              <div class="stat-num">5.0</div>
-              <div class="stat-label">Google Rating</div>
-            </div>
-            <div class="about-stat">
-              <div class="stat-num">100%</div>
-              <div class="stat-label">Satisfaction</div>
-            </div>
-          </div>
         </div>
         <div class="about-image">
           <img src="images/about-shop.jpg" alt="Old Town Auto Repair shop" loading="lazy">
@@ -1005,7 +994,7 @@
       </div>
       <div class="reviews-grid">
         <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-text">"This is a very experienced and honest mechanic. He fixed my 270,000 mile Prius hybrid with rebuilt engine and in-line batteries. Very reasonable rates."</p>
           <div class="review-author">
             <div class="review-avatar">EJ</div>
@@ -1016,7 +1005,7 @@
           </div>
         </div>
         <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-text">"What a great experience! I ended up needing a number of things to pass and they actually drove to get the parts so it would be done the same day."</p>
           <div class="review-author">
             <div class="review-avatar">NH</div>
@@ -1027,7 +1016,7 @@
           </div>
         </div>
         <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-text">"Great mechanic shop. They're very reasonable, I was expecting to pay much more. Highly recommended for anyone in the Fredericksburg area."</p>
           <div class="review-author">
             <div class="review-avatar">SG</div>
@@ -1038,7 +1027,7 @@
           </div>
         </div>
         <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-text">"We had our 2007 Prius battery replaced and it was a wonderful experience! Respectful and fast. Could not ask for better service."</p>
           <div class="review-author">
             <div class="review-avatar">KR</div>
@@ -1049,7 +1038,7 @@
           </div>
         </div>
         <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-text">"Long story short this place is the best mechanic ever. Total life savers! Fixed a flat in 10 minutes and got us back on the road."</p>
           <div class="review-author">
             <div class="review-avatar">VC</div>
@@ -1249,7 +1238,7 @@
   </div>
 
   <!-- EXIT INTENT POPUP -->
-  <div class="popup-overlay" id="exitPopup">
+  <div class="popup-overlay" role="dialog" aria-modal="true" id="exitPopup">
     <div class="popup-box">
       <button class="popup-close" onclick="closePopup('exitPopup')">&times;</button>
       <h3>Before You Go...</h3>
@@ -1259,7 +1248,7 @@
   </div>
 
   <!-- SCROLL DEPTH POPUP -->
-  <div class="popup-overlay" id="scrollPopup">
+  <div class="popup-overlay" role="dialog" aria-modal="true" id="scrollPopup">
     <div class="popup-box">
       <button class="popup-close" onclick="closePopup('scrollPopup')">&times;</button>
       <h3>Trusted by Fredericksburg Drivers</h3>
@@ -1269,7 +1258,7 @@
   </div>
 
   <!-- TIMED POPUP -->
-  <div class="popup-overlay" id="timedPopup">
+  <div class="popup-overlay" role="dialog" aria-modal="true" id="timedPopup">
     <div class="popup-box">
       <button class="popup-close" onclick="closePopup('timedPopup')">&times;</button>
       <h3>Got a Hybrid Question?</h3>
